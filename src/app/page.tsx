@@ -103,7 +103,7 @@ export default function Home() {
                     </motion.div>
                 </div>
                 <motion.div 
-                    className="flex flex-col items-center justify-end pb-8"
+                    className="flex flex-col items-center justify-end pt-12"
                     initial={{ opacity: 1, y: 0 }}
                     animate={{ 
                         y: [0, 10, 0],
