@@ -92,21 +92,12 @@ export function Navbar() {
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
         e.preventDefault()
         if (path.startsWith('/#')) {
-            if (isCV || isProjects) {
-                // If we're on the CV or Projects page, first navigate to home
-                router.push('/')
-                // Wait for navigation to complete before scrolling
-                setTimeout(() => {
-                    const element = document.querySelector(path.substring(1))
-                    if (element) {
-                        window.scrollTo({
-                            top: element.getBoundingClientRect().top + window.scrollY - 80,
-                            behavior: 'smooth'
-                        })
-                    }
-                }, 100)
-            } else {
-                // If we're already on the home page, just scroll
+            if (isCV || isProjects) router.push('/')
+            // ponytail: fixed delay. framer-motion's height animation on the mobile menu
+            // calls window.scrollTo to restore a stored scroll position, which cancels a
+            // scroll started while the menu is still closing. Wait out the 0.2s exit.
+            // Ceiling: a slow route change on CV/Projects can still beat the delay.
+            setTimeout(() => {
                 const element = document.querySelector(path.substring(1))
                 if (element) {
                     window.scrollTo({
@@ -114,7 +105,7 @@ export function Navbar() {
                         behavior: 'smooth'
                     })
                 }
-            }
+            }, 300)
         } else {
             // For non-hash links, just navigate normally
             router.push(path)
