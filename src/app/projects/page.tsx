@@ -82,16 +82,29 @@ export default function Projects() {
                                 {"install" in project && project.install && <CopyCommand command={project.install} />}
 
                                 {project.packages && (
-                                    <ul className="mb-6 divide-y border-y">
-                                        {project.packages.filter((pkg) => pkg.name !== "exuber").map((pkg) => (
-                                            <li key={pkg.name} className="flex flex-col gap-x-4 py-3 sm:flex-row sm:items-baseline">
-                                                <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="w-24 shrink-0 font-semibold text-primary hover:underline">
-                                                    {pkg.name}
-                                                </a>
-                                                <span className="text-muted-foreground">{pkg.description}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    <div className="mb-6">
+                                        <ul className="divide-y border-y">
+                                            {project.packages.filter((pkg) => pkg.name !== "exuber").map((pkg) => {
+                                                return (
+                                                    <li key={pkg.name} className="flex items-start gap-3 py-3 sm:items-center sm:gap-4">
+                                                        {pkg.logo && <Image src={pkg.logo} alt="" width={240} height={277} unoptimized className="h-11 w-9 shrink-0 sm:h-14 sm:w-12 object-contain" />}
+                                                        <div className="min-w-0 flex-1">
+                                                            <div className="flex items-baseline justify-between gap-2">
+                                                                <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                                                                    {pkg.name}
+                                                                </a>
+                                                                <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground">
+                                                                    <span className="text-sm font-medium text-foreground">{pkg.downloads}</span> downloads
+                                                                </span>
+                                                            </div>
+                                                            <p className="text-sm text-muted-foreground">{pkg.summary}</p>
+                                                        </div>
+                                                    </li>
+                                                )
+                                            })}
+                                        </ul>
+                                        <p className="mt-2 text-xs text-muted-foreground">Total downloads from the Posit CRAN mirror, December 2026.</p>
+                                    </div>
                                 )}
 
                                 <div className="mb-6 flex flex-wrap gap-2">

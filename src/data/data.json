@@ -323,28 +323,43 @@
                 },
                 {
                     "name": "ivx",
+                    "logo": "/assets/logos/ivx.png",
                     "url": "https://cran.r-project.org/package=ivx",
-                    "description": "Robust Econometric Inference"
+                    "description": "Robust Econometric Inference",
+                    "summary": "Predictive regressions with persistent regressors, using the IVX method",
+                    "downloads": "27K"
                 },
                 {
                     "name": "uklr",
+                    "logo": "/assets/logos/uklr.png",
                     "url": "https://github.com/kvasilopoulos/uklr",
-                    "description": "Client to United Kingdom Land Registry"
+                    "description": "Client to United Kingdom Land Registry",
+                    "summary": "UK house price index, transactions and price paid data from HM Land Registry",
+                    "downloads": "22K"
                 },
                 {
                     "name": "onsr",
+                    "logo": "/assets/logos/onsr.png",
                     "url": "https://cran.r-project.org/package=onsr",
-                    "description": "Client for the ONS API"
+                    "description": "Client for the ONS API",
+                    "summary": "Datasets from the Office for National Statistics API",
+                    "downloads": "20K"
                 },
                 {
                     "name": "transx",
+                    "logo": "/assets/logos/transx.png",
                     "url": "https://cran.r-project.org/package=transx",
-                    "description": "Transform Univariate Time Series"
+                    "description": "Transform Univariate Time Series",
+                    "summary": "Detrending, filtering and outlier handling that keep the series length",
+                    "downloads": "16K"
                 },
                 {
                     "name": "ihpdr",
+                    "logo": "/assets/logos/ihpdr.png",
                     "url": "https://cran.r-project.org/package=ihpdr",
-                    "description": "Download Data from the International House Price Database"
+                    "description": "Download Data from the International House Price Database",
+                    "summary": "International house prices and exuberance indicators from the Dallas Fed",
+                    "downloads": "27K"
                 }
             ],
             "links": [
