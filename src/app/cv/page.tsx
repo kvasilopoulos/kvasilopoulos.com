@@ -78,7 +78,7 @@ function CvEvent({ title, org, dates, location, divider, children }: {
 
 export default function CVPage() {
   return (
-    <div className={`${lato.className} min-h-screen bg-white`}>
+    <div className={`${lato.className} min-h-screen bg-white`} style={{ "--font-heading": lato.style.fontFamily } as React.CSSProperties}>
       {/* PDF compiled from Overleaf */}
       <a
         href="/assets/Kostas_Vasilopoulos_CV.pdf"
