@@ -135,7 +135,7 @@ export function Navbar() {
                 <div className="flex items-center justify-between h-16">
                     <Link 
                         href="/"
-                        className="font-[family-name:var(--font-display)] text-xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent"
+                        className="font-[family-name:var(--font-display)] text-xl font-bold text-primary"
                     >
                         KV
                     </Link>
