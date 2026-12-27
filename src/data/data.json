@@ -258,8 +258,7 @@
     "projects": [
         {
             "title": "Housing Observatory",
-            "description": "UK and international housing observatory. The Housing Observatory is a project aiming to improve our understanding of housing markets. We provide a comprehensive publicly available set of information and tools to perform real-time monitoring of real estate markets. Built analytical models and interactive tools for real-time monitoring of UK national and regional housing markets. Led web development of the Housing Observatory platform, collaborating with the Federal Reserve Bank of Dallas.",
-            "url": "https://housing-observatory.com/",
+            "description": "Follows house prices across 26 countries and the UK's regions, and tests each market for bubbles. I led the web development, in collaboration with the Federal Reserve Bank of Dallas.",
             "technologies": [
                 "R",
                 "Web Development",
@@ -267,16 +266,54 @@
                 "Statistical Modeling"
             ],
             "highlights": [
-                "Real-time monitoring of UK housing markets",
-                "Collaboration with Federal Reserve Bank of Dallas",
                 "Featured in The Times",
-                "Used by practitioners and Central Banks"
+                "Used by practitioners and central banks"
+            ],
+            "image": {
+                "src": "/assets/housing-observatory.webp",
+                "alt": "International Housing Observatory chart of nominal house prices for an aggregate of 26 countries, with a list of countries to add",
+                "width": 1600,
+                "height": 867
+            },
+            "links": [
+                {
+                    "label": "Open the Observatory",
+                    "url": "https://housing-observatory.com/"
+                }
             ]
         },
         {
-            "title": "CRAN R Packages",
-            "description": "Published multiple R packages on CRAN for econometric analysis, data collection, and time series analysis. Collective downloads exceed 100,000.",
-            "url": "https://kvasilopoulos.r-universe.dev/packages",
+            "title": "exuber",
+            "description": "An R package that tests a time series for explosive behavior and dates when each bubble starts and ends.",
+            "highlights": [
+                "Published in the Journal of Statistical Software (2022)",
+                "14–150× faster through optimized matrix inversion and numerical methods"
+            ],
+            "install": "install.packages(\"exuber\")",
+            "technologies": [
+                "R",
+                "C++",
+                "Econometrics",
+                "Time Series Analysis"
+            ],
+            "links": [
+                {
+                    "label": "Documentation",
+                    "url": "https://exuber.kvasilopoulos.com/"
+                },
+                {
+                    "label": "Paper",
+                    "url": "https://doi.org/10.18637/jss.v103.i10"
+                },
+                {
+                    "label": "GitHub",
+                    "url": "https://github.com/kvasilopoulos/exuber"
+                }
+            ]
+        },
+        {
+            "title": "More R Packages",
+            "description": "Five more packages for econometrics and open data. Together with exuber, they have been downloaded over 100,000 times.",
             "technologies": [
                 "R",
                 "Econometrics",
@@ -296,7 +333,7 @@
                 },
                 {
                     "name": "uklr",
-                    "url": "https://cran.r-project.org/package=uklr",
+                    "url": "https://github.com/kvasilopoulos/uklr",
                     "description": "Client to United Kingdom Land Registry"
                 },
                 {
@@ -313,6 +350,12 @@
                     "name": "ihpdr",
                     "url": "https://cran.r-project.org/package=ihpdr",
                     "description": "Download Data from the International House Price Database"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Browse all packages",
+                    "url": "https://kvasilopoulos.r-universe.dev/packages"
                 }
             ]
         }

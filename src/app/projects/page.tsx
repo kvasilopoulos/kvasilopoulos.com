@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { motion } from "framer-motion"
-import { useInView } from "react-intersection-observer"
-import { ExternalLink, Code, Database, TrendingUp } from "lucide-react"
+import Image from "next/image"
+import { ExternalLink } from "lucide-react"
+import { CopyCommand } from "@/components/CopyCommand"
+import { ExuberChart } from "@/components/ExuberChart"
 import data from "../../data/data.json"
 
 const container = {
@@ -60,94 +62,53 @@ export default function Projects() {
                             <motion.div
                                 key={index}
                                 variants={item}
-                                className="rounded-lg border bg-card p-8 shadow-sm"
+                                className="rounded-lg border bg-card p-5 shadow-sm sm:p-8"
                             >
-                                <div className="flex items-start justify-between mb-4">
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-3 mb-2">
-                                            {project.title === "Housing Observatory" ? (
-                                                <TrendingUp className="h-6 w-6 text-primary" />
-                                            ) : (
-                                                <Code className="h-6 w-6 text-primary" />
-                                            )}
-                                            <h2 className="text-2xl font-semibold">{project.title}</h2>
-                                        </div>
-                                        <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-                                            {project.description}
-                                        </p>
-                                    </div>
-                                </div>
+                                {"image" in project && project.image && (
+                                    <Image {...project.image} alt={project.image.alt} className="mb-6 h-auto w-full rounded-md border" />
+                                )}
+                                <h2 className="mb-2 text-2xl font-semibold">{project.title}</h2>
+                                <p className="mb-6 text-lg leading-relaxed text-muted-foreground">{project.description}</p>
+
+                                {project.title === "exuber" && <ExuberChart />}
 
                                 {project.highlights && (
-                                    <div className="mb-6">
-                                        <h3 className="text-lg font-medium mb-3">Key Highlights</h3>
-                                        <ul className="list-inside list-disc space-y-2 text-muted-foreground">
-                                            {project.highlights.map((highlight, i) => (
-                                                <li key={i}>{highlight}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
+                                    <ul className="mb-6 list-disc space-y-2 pl-5 marker:text-primary">
+                                        {project.highlights.map((highlight) => (
+                                            <li key={highlight}>{highlight}</li>
+                                        ))}
+                                    </ul>
                                 )}
+
+                                {"install" in project && project.install && <CopyCommand command={project.install} />}
 
                                 {project.packages && (
-                                    <div className="mb-6">
-                                        <h3 className="text-lg font-medium mb-3">Packages</h3>
-                                        <div className="space-y-4">
-                                            {project.packages.map((pkg, i) => (
-                                                <div key={i} className="rounded-lg border bg-muted/30 p-4">
-                                                    <div className="flex items-start justify-between">
-                                                        <div className="flex-1">
-                                                            <a
-                                                                href={pkg.url}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="text-primary hover:underline font-semibold text-lg flex items-center gap-2"
-                                                            >
-                                                                {pkg.name}
-                                                                <ExternalLink className="h-4 w-4" />
-                                                            </a>
-                                                            <p className="text-muted-foreground mt-1">{pkg.description}</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            ))}
-                                        </div>
-                                        <p className="text-sm text-muted-foreground mt-4">
-                                            Collective downloads exceed 100,000. All packages available at:{" "}
-                                            <a
-                                                href={project.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-primary hover:underline"
-                                            >
-                                                r-universe
-                                            </a>
-                                        </p>
-                                    </div>
+                                    <ul className="mb-6 divide-y border-y">
+                                        {project.packages.filter((pkg) => pkg.name !== "exuber").map((pkg) => (
+                                            <li key={pkg.name} className="flex flex-col gap-x-4 py-3 sm:flex-row sm:items-baseline">
+                                                <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="w-24 shrink-0 font-semibold text-primary hover:underline">
+                                                    {pkg.name}
+                                                </a>
+                                                <span className="text-muted-foreground">{pkg.description}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 )}
 
-                                <div className="flex flex-wrap gap-2 mb-4">
-                                    {project.technologies.map((tech, i) => (
-                                        <span
-                                            key={i}
-                                            className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary"
-                                        >
-                                            {tech}
-                                        </span>
+                                <div className="mb-6 flex flex-wrap gap-2">
+                                    {project.technologies.map((tech) => (
+                                        <span key={tech} className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">{tech}</span>
                                     ))}
                                 </div>
 
-                                {project.url && (
-                                    <a
-                                        href={project.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
-                                    >
-                                        {project.title === "CRAN R Packages" ? "Visit All packages" : "Visit Project"}
-                                        <ExternalLink className="h-4 w-4" />
-                                    </a>
-                                )}
+                                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                                    {project.links.map((link) => (
+                                        <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
+                                            {link.label}
+                                            <ExternalLink aria-hidden className="h-4 w-4" />
+                                        </a>
+                                    ))}
+                                </div>
                             </motion.div>
                         ))}
                     </motion.div>
