@@ -137,7 +137,7 @@ export function Navbar() {
     return (
         <motion.nav 
             className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-                scrolled ? "bg-background/80 backdrop-blur-sm shadow-sm" : "bg-transparent"
+                isOpen ? "bg-background shadow-sm" : scrolled ? "bg-background/80 backdrop-blur-sm shadow-sm" : "bg-transparent"
             }`}
         >
             <div className="container mx-auto px-4">

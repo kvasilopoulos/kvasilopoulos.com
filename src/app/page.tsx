@@ -43,7 +43,7 @@ export default function Home() {
         <div className="relative">
             {/* Progress bar */}
             <motion.div 
-                className="fixed top-16 left-0 right-0 h-1 bg-primary z-50" 
+                className="fixed top-16 left-0 right-0 h-1 bg-primary z-40" 
                 style={{ scaleX: scrollYProgress }} 
             />
 
