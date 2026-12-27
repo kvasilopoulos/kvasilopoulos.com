@@ -96,7 +96,8 @@
     "logos": {
         "Pfizer": "/assets/logos/pfizer.svg",
         "OrosDynamics (formerly SophoTree)": "/assets/logos/orosdynamics.webp",
-        "Lancaster University": "/assets/logos/lancaster.svg"
+        "Lancaster University": "/assets/logos/lancaster.svg",
+        "University of Macedonia": "/assets/logos/uom.svg"
     },
     "experience": [
         {
@@ -374,7 +375,8 @@
             "journal": "Journal of Statistical Software",
             "year": "2022",
             "volume": "103",
-            "pages": "1-26"
+            "pages": "1-26",
+            "url": "https://doi.org/10.18637/jss.v103.i10"
         },
         {
             "title": "Speculative Bubbles in Segmented Markets: Evidence from Chinese Cross-Listed Stocks",
@@ -382,7 +384,8 @@
             "journal": "Journal of International Money and Finance",
             "year": "2020",
             "volume": "109",
-            "pages": "102222"
+            "pages": "102222",
+            "url": "https://doi.org/10.1016/j.jimonfin.2020.102222"
         }
     ],
     "awards": [

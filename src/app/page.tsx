@@ -349,7 +349,9 @@ export default function Home() {
                                             <BookOpen className="h-5 w-5 text-primary" />
                                         </div>
                                         <div className="flex-1">
-                                            <h4 className="text-base font-medium mb-2">{pub.title}</h4>
+                                            <h4 className="text-base font-medium mb-2">
+                                                <a href={pub.url} target="_blank" rel="noopener noreferrer" className="underline decoration-primary/30 underline-offset-4 hover:decoration-primary">{pub.title}</a>
+                                            </h4>
                                             <p className="text-sm text-muted-foreground mb-1">{pub.authors}</p>
                                             <p className="text-sm text-muted-foreground">
                                                 <em>{pub.journal}</em>
