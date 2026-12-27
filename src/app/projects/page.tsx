@@ -6,6 +6,7 @@ import Image from "next/image"
 import { ExternalLink } from "lucide-react"
 import { CopyCommand } from "@/components/CopyCommand"
 import { ExuberChart } from "@/components/ExuberChart"
+import { BubbleWaves } from "@/components/BubbleWaves"
 import data from "../../data/data.json"
 
 const container = {
@@ -64,12 +65,10 @@ export default function Projects() {
                                 variants={item}
                                 className="rounded-lg border bg-card p-5 shadow-sm sm:p-8"
                             >
-                                {"image" in project && project.image && (
-                                    <Image {...project.image} alt={project.image.alt} className="mb-6 h-auto w-full rounded-md border" />
-                                )}
                                 <h2 className="mb-2 text-2xl font-semibold">{project.title}</h2>
                                 <p className="mb-6 text-lg leading-relaxed text-muted-foreground">{project.description}</p>
 
+                                {project.title === "Housing Observatory" && <BubbleWaves />}
                                 {project.title === "exuber" && <ExuberChart />}
 
                                 {project.highlights && (

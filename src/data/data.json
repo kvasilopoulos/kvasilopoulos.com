@@ -270,12 +270,6 @@
                 "Featured in The Times",
                 "Used by practitioners and central banks"
             ],
-            "image": {
-                "src": "/assets/housing-observatory.webp",
-                "alt": "International Housing Observatory chart of nominal house prices for an aggregate of 26 countries, with a list of countries to add",
-                "width": 1600,
-                "height": 867
-            },
             "links": [
                 {
                     "label": "Open the Observatory",
