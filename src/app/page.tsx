@@ -2,11 +2,13 @@
 
 import * as React from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion, useScroll } from "framer-motion"
 import { Github, ExternalLink, Linkedin, Mail, Twitter, User, ArrowDown, GraduationCap, Award, BookOpen, FileText } from "lucide-react"
 import data from "../data/data.json"
 import { IconMap } from "@/types"
 import { parseBoldText } from "@/lib/parseBoldText"
+import { Button } from "@/components/ui/button"
 
 const logos: Record<string, string> = data.logos
 
@@ -46,7 +48,7 @@ export default function Home() {
             />
 
             {/* Hero Section */}
-            <section id="hero" className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-background/80 pt-16 pb-16">
+            <section id="hero" className="relative flex min-h-[calc(100svh-2rem)] flex-col items-center justify-center bg-gradient-to-b from-background to-background/80 pt-16 pb-16">
                 <div className="flex flex-col items-center gap-8 text-center px-4 flex-1 justify-center">
                     <div className="relative h-48 w-48 sm:h-56 sm:w-56 overflow-hidden rounded-full bg-muted ring-4 ring-primary ring-offset-2 ring-offset-background">
                         <div className="flex h-full w-full items-center justify-center">
@@ -86,6 +88,19 @@ export default function Home() {
                     >
                         {data.personal.subtitle}
                     </motion.p>
+                    <motion.div
+                        className="flex flex-wrap justify-center gap-3"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.6 }}
+                    >
+                        <Button asChild size="lg">
+                            <a href="#contact">Get in touch</a>
+                        </Button>
+                        <Button asChild size="lg" variant="outline">
+                            <Link href="/cv">View CV</Link>
+                        </Button>
+                    </motion.div>
                 </div>
                 <motion.div 
                     className="flex flex-col items-center justify-end pb-8"
@@ -202,7 +217,7 @@ export default function Home() {
                                     variants={item}
                                     className="rounded-lg border border-accent/20 bg-card p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow"
                                 >
-                                    <div className="mb-8 pb-4 border-b border-accent/20 flex items-center justify-between gap-4">
+                                    <div className="mb-8 pb-4 border-b border-accent/20 flex flex-wrap items-center justify-between gap-4">
                                         <h3 className="text-2xl font-semibold text-primary">{company}</h3>
                                         {logos[company] && (
                                             <Image src={logos[company]} alt="" width={120} height={40} unoptimized className="h-10 w-auto rounded-md bg-white px-2 py-1" />
@@ -414,9 +429,9 @@ export default function Home() {
                                     <div className="rounded-full bg-primary/10 p-3">
                                         <Icon className="h-6 w-6 text-primary" data-testid="social-icon" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0">
                                         <h3 className="font-semibold">{link.name}</h3>
-                                        <p className="text-sm text-muted-foreground">{link.username}</p>
+                                        <p className="break-words text-sm text-muted-foreground">{link.username}</p>
                                     </div>
                                 </motion.a>
                             )

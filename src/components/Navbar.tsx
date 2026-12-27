@@ -25,7 +25,7 @@ const otherNavItems = [
 export function Navbar() {
     const [isOpen, setIsOpen] = React.useState(false)
     const [scrolled, setScrolled] = React.useState(false)
-    const { theme, setTheme } = useTheme()
+    const { resolvedTheme, setTheme } = useTheme()
     const [activeSection, setActiveSection] = React.useState("hero")
     const pathname = usePathname()
     const router = useRouter()
@@ -136,7 +136,7 @@ export function Navbar() {
 
     return (
         <motion.nav 
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+            className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-300 ${
                 scrolled ? "bg-background/80 backdrop-blur-sm shadow-sm" : "bg-transparent"
             }`}
         >
@@ -165,7 +165,7 @@ export function Navbar() {
                                     }`}
                                 >
                                     {item.name}
-                                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-[width] motion-reduce:transition-none duration-300 ${
                                         isActive ? "w-full" : "w-0 group-hover:w-full"
                                     }`} />
                                 </a>
@@ -186,7 +186,7 @@ export function Navbar() {
                                     }`}
                                 >
                                     {item.name}
-                                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-[width] motion-reduce:transition-none duration-300 ${
                                         isActive ? "w-full" : "w-0 group-hover:w-full"
                                     }`} />
                                 </a>
@@ -195,11 +195,11 @@ export function Navbar() {
                         <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                             className="ml-4"
                         >
-                            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                            <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform motion-reduce:transition-none dark:-rotate-90 dark:scale-0" />
+                            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform motion-reduce:transition-none dark:rotate-0 dark:scale-100" />
                             <span className="sr-only">Toggle theme</span>
                         </Button>
                     </div>
@@ -209,16 +209,17 @@ export function Navbar() {
                         <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                         >
-                            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                            <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform motion-reduce:transition-none dark:-rotate-90 dark:scale-0" />
+                            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform motion-reduce:transition-none dark:rotate-0 dark:scale-100" />
                             <span className="sr-only">Toggle theme</span>
                         </Button>
                         <button
                             className="p-2 rounded-lg hover:bg-accent/50 transition-colors"
                             onClick={() => setIsOpen(!isOpen)}
                             aria-label="Toggle menu"
+                            aria-expanded={isOpen}
                         >
                             {isOpen ? (
                                 <X className="h-6 w-6" />
