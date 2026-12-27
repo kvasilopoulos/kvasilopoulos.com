@@ -222,7 +222,7 @@
             "location": "Lancaster, UK",
             "description": [
                 "Built analytical models and interactive tools for real-time monitoring of UK national and regional housing markets",
-                "Led web development of the Housing Observatory platform (https://housing-observatory.com/), collaborating with the **Federal Reserve Bank of Dallas**",
+                "Led web development of the Housing Observatory platform ([housing-observatory.com](https://housing-observatory.com/)), collaborating with the **Federal Reserve Bank of Dallas**",
                 "Authored and maintained 6 open-source R packages (**exuber**, ivx, uklr, onsr, transx, ihpdr) with **100K+ collective downloads**"
             ],
             "technologies": [
