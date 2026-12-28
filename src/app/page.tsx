@@ -79,6 +79,23 @@ export default function Home() {
                         >
                             {data.personal.title}
                         </motion.p>
+                        <div className="flex justify-center gap-2">
+                            {data.contact.socialLinks.filter((link) => link.icon !== "Mail").map((link) => {
+                                const Icon = iconMap[link.icon]
+                                return (
+                                    <a
+                                        key={link.name}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    >
+                                        <Icon className="h-4 w-4" aria-hidden="true" data-testid="social-icon" />
+                                        {link.name}
+                                    </a>
+                                )
+                            })}
+                        </div>
                     </div>
                     <motion.p 
                         className="max-w-[42rem] leading-normal text-muted-foreground text-base sm:text-lg md:text-xl sm:leading-8"
@@ -406,8 +423,7 @@ export default function Home() {
                             transition={{ duration: 0.5, delay: 0.1 }}
                         >
                             I'm always open to discussing new projects, opportunities, or
-                            collaborations. Feel free to reach out through any of the following
-                            channels:
+                            collaborations. Feel free to reach out.
                         </motion.p>
                     </div>
                     <motion.div
@@ -415,9 +431,9 @@ export default function Home() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true }}
-                        className="grid gap-6 md:grid-cols-3"
+                        className="mx-auto max-w-sm"
                     >
-                        {data.contact.socialLinks.map((link) => {
+                        {data.contact.socialLinks.filter((link) => link.icon === "Mail").map((link) => {
                             const Icon = iconMap[link.icon]
                             return (
                                 <motion.a
